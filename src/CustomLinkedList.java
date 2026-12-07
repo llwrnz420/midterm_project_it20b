@@ -1,9 +1,5 @@
 package parkingmanagementapp;
 
-/**
- * Custom Singly Linked List Data Structure
- * Manual node traversal, linear search, and removal.
- */
 public class CustomLinkedList {
     private VehicleNode head;
     private int size;
