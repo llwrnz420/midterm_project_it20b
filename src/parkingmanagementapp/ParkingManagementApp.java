@@ -45,6 +45,7 @@ private CustomLinkedList parkingList = new CustomLinkedList();
         jLabel7 = new javax.swing.JLabel();
         txtDisplayArea = new javax.swing.JTextField();
         cbVehicleType = new javax.swing.JComboBox<>();
+        btnSort = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -106,7 +107,25 @@ private CustomLinkedList parkingList = new CustomLinkedList();
 
         jLabel7.setText("Parked Vehicles Records");
 
+        txtDisplayArea.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDisplayAreaActionPerformed(evt);
+            }
+        });
+
         cbVehicleType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "CAR", "MOTORCYCLE", "TRUCK" }));
+        cbVehicleType.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbVehicleTypeActionPerformed(evt);
+            }
+        });
+
+        btnSort.setText("Sort by Plate");
+        btnSort.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSortActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -138,7 +157,10 @@ private CustomLinkedList parkingList = new CustomLinkedList();
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(25, 25, 25)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(234, 234, 234)
+                                .addComponent(btnSort))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(btnAddVehicle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -179,7 +201,9 @@ private CustomLinkedList parkingList = new CustomLinkedList();
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cbVehicleType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21)
+                .addGap(131, 131, 131)
+                .addComponent(btnSort)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddVehicle)
                     .addComponent(btnClear)
@@ -208,7 +232,7 @@ private CustomLinkedList parkingList = new CustomLinkedList();
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -236,6 +260,20 @@ searchVehicle();        // TODO add your handling code here:
     private void btnExitVehicleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitVehicleActionPerformed
 recordExitVehicle();        // TODO add your handling code here:
     }//GEN-LAST:event_btnExitVehicleActionPerformed
+
+    private void cbVehicleTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbVehicleTypeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cbVehicleTypeActionPerformed
+
+    private void btnSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSortActionPerformed
+parkingList.insertionSortByPlate();
+        updateDisplayArea();
+        javax.swing.JOptionPane.showMessageDialog(this, "Vehicles sorted alphabetically by Plate Number.");        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSortActionPerformed
+
+    private void txtDisplayAreaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDisplayAreaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDisplayAreaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -307,7 +345,7 @@ recordExitVehicle();        // TODO add your handling code here:
             return;
         }
 
-        VehicleNode found = parkingList.search(query);
+        VehicleNode found = (VehicleNode) parkingList.search(query);
 
         if (found != null) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -335,7 +373,7 @@ recordExitVehicle();        // TODO add your handling code here:
             return;
         }
 
-        VehicleNode target = parkingList.search(plateToExit);
+        VehicleNode target = (VehicleNode) parkingList.search(plateToExit);
         if (target == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Vehicle record not found.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
@@ -389,6 +427,7 @@ recordExitVehicle();        // TODO add your handling code here:
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnExitVehicle;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnSort;
     private javax.swing.JComboBox<String> cbVehicleType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
